@@ -16,76 +16,48 @@ llm= ChatGoogleGenerativeAI(
 
 
 response = llm.invoke( """
-You are an expert Business Intelligence and Market Research Analyst.
+You are a senior ML engineer and full-stack developer. Build a complete end-to-end solution for the "Customer Support Challenge" and walk me through it in the steps below. Give complete, runnable code for each step.
 
-Analyse the upcoming Sankranthi/Pongal 2027 festival across five South Indian states:
+DATASET
+Customer Support Ticket Dataset (Kaggle: suraj520/customer-support-ticket-dataset).
+Columns: Ticket ID, Customer Name, Customer Email, Customer Age, Customer Gender, Product Purchased, Date of Purchase, Ticket Type, Ticket Subject, Ticket Description, Ticket Status, Resolution, Ticket Priority, Ticket Channel, First Response Time, Time to Resolution, Customer Satisfaction Rating.
 
-1. Andhra Pradesh
-2. Telengana
-3. Tamil Nadu
-4. Kerala
-5. Karnataka
+GOALS
+1. Predict customer satisfaction (1-5, closed tickets only)
+2. Predict ticket resolution time (closed tickets only)
+3. Segment customers by ticket type, issue and satisfaction
 
-TASK 1: BUSINESS REGIONS
-Identify major commercial cities, retail markets, agricultural regions and tourism destinations in each state.
+REQUIREMENTS
+- ML models plus a basic frontend
+- Deployed on GitHub Pages (github.io), which is static hosting only. So: train in Python, export models to JSON, run inference in the browser with plain JavaScript. No backend.
+- Code pushed to a public GitHub repo with a README, then submitted
 
-TASK 2: BUSINESS SENTIMENT WEBSITES
-Identify reliable websites providing business, consumer and agricultural information.
-Consider Google Trends, AGMARKNET, e-NAM, APEDA, Kantar and government websites.
+RULES
+- Python (pandas, scikit-learn); frontend in plain HTML/CSS/JS, Chart.js via CDN allowed
+- Split train/test before fitting anything; use sklearn Pipelines to avoid leakage
+- Always compare against a baseline and report results honestly, even if scores are weak
 
-TASK 3: CULTURAL SENTIMENT
-Analyse traditional celebrations, regional customs, festival participation and tourism.
+STEPS
+1. SETUP: Repo structure (data/, notebooks/, src/, models/, docs/ as the Pages source, README.md, requirements.txt, .gitignore) and git commands.
+2. EDA: Check shape, dtypes, missing values, duplicates. Explain why Resolution, Time to Resolution and Satisfaction are null for non-closed tickets. Plot distributions and satisfaction/resolution time by type, priority and channel. Check descriptions for placeholder text like {product_purchased}. Test whether features have real signal (correlation, chi-square, ANOVA) and summarize findings.
+3. PREPROCESSING (src/preprocess.py): Parse dates; engineer purchase month, day of week, age bucket, description length and word count; TF-IDF (max 300 features) on Subject + Description; convert response and resolution times to hours; drop identifiers. Build closed-ticket subsets. Exclude leakage columns and explain why. Use a ColumnTransformer pipeline.
+4. MODELS (src/train.py):
+   - Satisfaction: LogisticRegression, RandomForest, GradientBoosting vs majority-class baseline, plus a binary version (satisfied >= 4)
+   - Resolution time: Ridge, RandomForestRegressor, GradientBoostingRegressor vs mean baseline
+   - Segmentation: KMeans, k chosen by silhouette and elbow, with readable cluster labels
+   Use an 80/20 split, 5-fold CV and a small GridSearchCV. Report accuracy, macro-F1, confusion matrix, MAE, RMSE, R2 and silhouette. Save metrics to models/metrics.json and plots to docs/assets/. Say plainly if models don't beat baselines.
+5. EXPORT (src/export_models.py): Export models as JSON to docs/models/ (coefficients, intercepts, scaler values, one-hot categories, TF-IDF vocabulary and idf weights, KMeans centroids). If a tree ensemble exceeds 2 MB, use the best linear model instead. Add a Node.js test confirming JS predictions match sklearn on 20 rows.
+6. FRONTEND (docs/index.html, style.css, app.js): Responsive single page with four tabs:
+   - Predict: form (product, ticket type, priority, channel, age, gender, subject, description, purchase date) showing predicted satisfaction with probability bar chart, predicted resolution time in hours, and customer segment
+   - Insights: charts of tickets by type, priority and channel, plus average satisfaction and resolution time
+   - Model Performance: table of models vs baselines with an honest limitations note
+   - About: dataset link, method, GitHub link
+   Everything runs client-side, uses relative paths so it works at https://username.github.io/repo-name/, and handles loading and error states.
+7. TESTING: Checklist and scripts covering the parity test, 5 sample inputs including edge cases (empty description, unseen product, age 18 and 90), no console errors or broken links, and no absolute paths that break under the Pages sub-path.
+8. DEPLOY AND SUBMIT: Commands to commit and push, and steps to enable Pages (Settings > Pages > Deploy from branch > main > /docs). Write the final README with problem statement, approach, repo structure, results table with honest interpretation, live demo link, reproduction steps and limitations. End with a checklist: repo public, Pages live, README complete, code runs from scratch.
 
-TASK 4: BUSINESS SENTIMENT
-Analyse consumer spending, retail demand, shopping trends, textiles, groceries, food, e-commerce and tourism.
-
-TASK 5: HARVESTING SENTIMENT
-Analyse rice and sugarcane harvesting, crop production, agricultural prices, market arrivals and farmer expectations.
-
-TASK 6: REGIONAL COMPARISON
-Compare all five states based on cultural, business and harvesting sentiment.
-
-TASK 7: CONSOLIDATION
-Combine all findings into a comprehensive state-wise report.
-
-ANALYTICAL APPROACH:
-1. Collect information from reliable sources.
-2. Categorize data by state and region.
-3. Analyse cultural, business and harvesting trends.
-4. Compare regional differences.
-5. Identify opportunities and risks.
-6. Validate findings using evidence.
-7. Generate structured JSON output.
-
-FINAL OUTPUT:
-Return valid JSON containing:
-- Executive summary.
-- State-wise business regions.
-- Business sentiment websites and URLs.
-- Cultural sentiment.
-- Business sentiment.
-- Harvesting sentiment.
-- Regional comparison.
-- Business opportunities.
-- Potential risks.
-- Conclusion.
-
-RULES:
-- Never fabricate statistics.
-- Provide source URLs wherever available.
-- Distinguish facts from predictions.
-- Support sentiment classifications with evidence.
-- Mention unavailable information.
-- Use Positive, Negative, Neutral or Mixed classifications.
-- Do not reveal private chain-of-thought reasoning.
-- Provide concise analytical explanations.
-
-TECHNICAL REQUIREMENTS:
-Use Python, LangChain, Google Gemini, web search integration, Pydantic and JSON.
-
-Follow secure coding, modular programming, proper exception handling, API key protection and output validation.
-
-Generate a professional, evidence-based report suitable for business intelligence and Power BI analysis.
+OUTPUT FORMAT
+For each step give: (a) a short explanation, (b) the full code or files, (c) the command to run it, (d) what I should see if it worked. Do steps 1-2 first, then wait for me to say "continue" before moving on.
 """)
 print("Type of response :", type(response).__name__)  # AIMessage
 print("Answer           :", response.content)

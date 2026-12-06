@@ -1,0 +1,123 @@
+{
+  "task1": {
+    "reasoning": [
+      "Medium criticality in e-commerce refers to systems where failure impacts revenue, brand trust, or data privacy, but poses no direct threat to physical safety.",
+      "Evaluated feasibility: Recommendations (High), Support Chatbots (Med-High), Dynamic Pricing (Med), Fraud Flagging (High with human review).",
+      "Identified risks and rated likelihood x impact: Wrong pricing (Med x Med), Bias in recommendations (Med x Low), Privacy leaks (Med x High), Hallucinated policies (High x Med).",
+      "Proposed mitigations include human-in-the-loop for pricing/fraud, strict retrieval-augmented generation (RAG) guardrails for chatbots, comprehensive audit logs, and deterministic fallbacks.",
+      "Residual risk is generally acceptable given proper guardrails."
+    ],
+    "final_answer": {
+      "feasibility": "High for recommendations and fraud flagging; medium for support and pricing.",
+      "top_3_risks": [
+        "Privacy leaks (Med x High)",
+        "Hallucinated support policies (High x Med)",
+        "Algorithmic pricing errors (Med x Med)"
+      ],
+      "top_3_mitigations": [
+        "Deterministic fallbacks for chat",
+        "Human-in-the-loop price validation",
+        "Strict data masking"
+      ],
+      "verdict": "Acceptable with active monitoring and continuous guardrails."
+    }
+  },
+  "task2": {
+    "reasoning": [
+      "Medical errors carry irreversible risks like patient harm or mortality.",
+      "Tasks are divided: triage and imaging are assist-only; diagnosis support is assist-only; drug-interaction is automated with strict alerts; no medical task is fully autonomous yet.",
+      "Evaluated 5 distinct clinical touchpoints weighing pros and cons.",
+      "Highlighted risks: misdiagnosis, diagnostic bias, HIPAA breaches, automation bias, and unclear liability.",
+      "Proposed mitigations: mandatory clinician sign-off, explainable AI, continuous audits, and strict regulatory compliance.",
+      "Conclusion: Safe only under strict human oversight and robust validation."
+    ],
+    "final_answer": {
+      "5_rows": [
+        {
+          "point": "Imaging",
+          "pro": "High pattern recognition speed",
+          "con": "False positives/negatives"
+        },
+        {
+          "point": "Triage",
+          "pro": "Reduces wait times",
+          "con": "Missed atypical symptoms"
+        },
+        {
+          "point": "Diagnosis support",
+          "pro": "Broadens differential lists",
+          "con": "Confirmation bias"
+        },
+        {
+          "point": "Drug interaction",
+          "pro": "Checks massive databases instantly",
+          "con": "Alert fatigue"
+        },
+        {
+          "point": "Administrative notes",
+          "pro": "Saves clinician time",
+          "con": "Hallucinated patient history"
+        }
+      ],
+      "risks": [
+        "Misdiagnosis",
+        "Automation bias",
+        "HIPAA violations",
+        "Algorithmic bias",
+        "Liability ambiguity"
+      ],
+      "mitigations": [
+        "Mandatory clinician sign-off",
+        "Explainable outputs",
+        "Regular bias audits",
+        "HIPAA compliance",
+        "Drift monitoring"
+      ],
+      "verdict": "Safe only as assist-only tools with mandatory human-in-the-loop sign-off."
+    }
+  },
+  "task3": {
+    "reasoning": [
+      "Quantum computing excels at combinatorial optimization, molecular simulation, and cryptography, but is unsuited for NLP, computer vision, or daily deterministic tasks.",
+      "Current hardware is Noisy Intermediate-Scale Quantum (NISQ) with limited error correction and high costs.",
+      "Feasibility is near-zero for low/medium consumer tasks, and emerging for high-end enterprise optimization.",
+      "Compared AI vs Quantum across 5 dimensions: maturity, cost, accessibility, performance, and risk.",
+      "Hybrid quantum-classical algorithms offer near-term utility.",
+      "Conclusion: AI handles low/medium tasks now; quantum will selectively augment high-complexity optimization in the future."
+    ],
+    "final_answer": {
+      "5_rows": [
+        {
+          "dimension": "Maturity",
+          "ai": "High (production-ready)",
+          "quantum": "Low (NISQ era)"
+        },
+        {
+          "dimension": "Cost",
+          "ai": "Low to Moderate",
+          "quantum": "Extremely High"
+        },
+        {
+          "dimension": "Accessibility",
+          "ai": "Ubiquitous (cloud/edge)",
+          "quantum": "Niche (specialized labs)"
+        },
+        {
+          "dimension": "Suitability",
+          "ai": "Perception, language, pattern matching",
+          "con": "Optimization, simulation, crypto"
+        },
+        {
+          "dimension": "Reliability/Risk",
+          "ai": "Hallucination/bias risks",
+          "quantum": "Hardware noise/decoherence errors"
+        }
+      ],
+      "verdict_per_level": {
+        "low_criticality": "AI dominates; quantum is unnecessary.",
+        "medium_criticality": "AI dominates; quantum offers no near-term benefit.",
+        "high_criticality": "AI handles predictive tasks; hybrid quantum-classical is emerging for complex optimization."
+      }
+    }
+  }
+}
